@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="SecretStackStudio — 独立开发团队，专注于打造实用、可靠、有设计感的软件与开发工具。">
+<title>SecretStackStudio — Build with curiosity.</title>
+<style>
+:root{--bg:#090d18;--panel:#101827;--panel2:#131f31;--line:rgba(160,190,225,.13);--text:#edf4ff;--muted:#94a5bd;--cyan:#69e2f2;--blue:#7c9cff;--purple:#ad8cff;--green:#9be7c4;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 5%,rgba(76,113,220,.16),transparent 38%),radial-gradient(ellipse at 88% 28%,rgba(73,205,220,.10),transparent 32%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:rgba(9,13,24,.78);backdrop-filter:blur(18px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#79e7f4,#788bff 55%,#b18aff);display:grid;place-items:center;color:#08101d;font-size:17px;font-weight:900;box-shadow:0 0 28px #6b9dff35}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:650;margin-top:-5px}
+.links{display:flex;gap:30px;color:#a9b8cc;font-size:13px}.links a:hover{color:var(--cyan)}.nav-cta{border:1px solid rgba(105,226,242,.35);padding:8px 15px;border-radius:9px;color:var(--cyan);font-size:12px}
+.hero{padding:112px 0 92px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:2.5px;font-weight:750;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(48px,8vw,92px);line-height:1.02;letter-spacing:-5px;margin:25px 0 22px;font-weight:850}.gradient{background:linear-gradient(100deg,#f2f7ff 8%,#8eddf2 48%,#a78bfa 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:650px;color:#a5b5ca;font-size:17px;line-height:1.9;margin:0}.hero-actions{display:flex;gap:13px;margin-top:34px;flex-wrap:wrap}.btn{padding:12px 19px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:.2s}.btn.primary{background:linear-gradient(110deg,#79e6f0,#879bff);color:#07111e;box-shadow:0 8px 30px #5b9be52a}.btn.secondary{border:1px solid var(--line);background:#ffffff05;color:#dce8f8}.btn:hover{transform:translateY(-3px)}
+.hero-meta{display:flex;gap:25px;margin-top:56px;color:#71849f;font-size:11px;letter-spacing:1px}.hero-meta span:before{content:"✦";color:#8ca5ff;margin-right:8px}
+.section{padding:82px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.kicker{color:var(--cyan);font-size:10px;letter-spacing:2.5px;font-weight:800}.section h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:8px 0 0}.section-desc{color:var(--muted);font-size:13px;max-width:430px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{position:relative;padding:27px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(22,34,53,.92),rgba(13,21,35,.9));overflow:hidden;transition:.25s}.project:hover{transform:translateY(-5px);border-color:#7fa5d34d}.project:after{content:"";position:absolute;width:190px;height:190px;right:-85px;top:-95px;border-radius:50%;background:var(--glow);filter:blur(4px);opacity:.13}
+.project-top{display:flex;align-items:center;justify-content:space-between}.project-icon{width:48px;height:48px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff12;display:grid;place-items:center;font-size:22px}.status{font-size:10px;color:var(--green);border:1px solid #9be7c42c;padding:4px 9px;border-radius:20px}.project h3{font-size:23px;margin:22px 0 5px;letter-spacing:-.5px}.project .sub{font-size:11px;color:#7f93af;letter-spacing:1px}.project p{font-size:13px;color:#a5b4c9;min-height:72px;margin:15px 0 18px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:10px;color:#b6c8e0;background:#ffffff08;border:1px solid #ffffff0d;padding:5px 9px;border-radius:6px}.project-link{display:inline-flex;margin-top:23px;color:var(--cyan);font-size:12px;font-weight:700;gap:8px}.project-link:hover{gap:13px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about-copy p{color:#a5b4c9;font-size:14px;line-height:2}.principles{display:grid;gap:12px}.principle{padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:#ffffff04;display:flex;gap:14px;align-items:flex-start}.principle b{display:block;font-size:13px;margin-bottom:3px}.principle small{display:block;color:var(--muted);font-size:11px}.picon{color:var(--cyan);font-size:17px;width:25px}
+.stack{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.stack span{font-size:11px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:#b9c9dd;background:#ffffff04}
+.contact{border:1px solid #7e9cf52c;background:linear-gradient(110deg,#14253a,#111a2c 55%,#1a1730);border-radius:18px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact h2{font-size:27px;margin:0 0 5px}.contact p{color:var(--muted);font-size:13px;margin:0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:#71839c;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot strong{color:#cbd8e9}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:760px){.links{display:none}.hero{padding:85px 0 65px}h1{letter-spacing:-3px}.projects,.about-grid{grid-template-columns:1fr}.about-grid{gap:25px}.section{padding:62px 0}.section-head{display:block}.contact{display:block;padding:27px}.contact .btn{margin-top:20px}.hero-meta{gap:12px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><span class="logo">S</span><span>SecretStackStudio<small>INDEPENDENT SOFTWARE STUDIO</small></span></a>
+  <nav class="links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="nav-cta" href="https://github.com/MCsanbu" target="_blank" rel="noopener">GITHUB ↗</a>
+</div></header>
+<main>
+<section class="hero wrap" id="home">
+  <div class="eyebrow"><span class="dot"></span> SMALL TEAM · BIG IDEAS</div>
+  <h1><span class="gradient">Build useful.</span><br>Build different.</h1>
+  <p>我们是 SecretStackStudio。热爱技术，也在意体验。从一个想法出发，把复杂的问题拆解成可靠、实用的软件产品。</p>
+  <div class="hero-actions"><a class="btn primary" href="#projects">探索我们的项目 <span>↘</span></a><a class="btn secondary" href="https://github.com/MCsanbu" target="_blank" rel="noopener">在 GitHub 上关注我们 ↗</a></div>
+  <div class="hero-meta"><span>SOFTWARE DEVELOPMENT</span><span>OPEN SOURCE</span><span>KEEP EXPERIMENTING</span></div>
+</section>
+<section class="section wrap" id="projects">
+  <div class="section-head reveal"><div><div class="kicker">WHAT WE BUILD / 01</div><h2>Projects<span style="color:var(--cyan)">.</span></h2></div><div class="section-desc">不止是代码仓库。每一个项目，都是一次把想法变成现实的尝试。</div></div>
+  <div class="projects">
+    <article class="project reveal" style="--glow:#63d9f4">
+      <div class="project-top"><div class="project-icon">▤</div><span class="status">● PROJECT</span></div>
+      <h3>Secret-PDF</h3><div class="sub">A LIGHTWEIGHT PDF EXPERIENCE</div>
+      <p>轻量、流畅的 Windows 便携版 PDF 阅读与批注工具。支持自由画笔、局部橡皮擦、矢量批注导出、连续滚动与原生打印，让阅读和标注更顺手。</p>
+      <div class="tags"><span class="tag">C#</span><span class="tag">WinForms</span><span class="tag">.NET 8</span><span class="tag">PDFium</span></div>
+      <a class="project-link" href="https://github.com/MCsanbu/Secret-PDF" target="_blank" rel="noopener">查看项目仓库 <span>→</span></a>
+    </article>
+    <article class="project reveal" style="--glow:#ad8cff">
+      <div class="project-top"><div class="project-icon">⌘</div><span class="status">● PROJECT</span></div>
+      <h3>Secret-Crawler</h3><div class="sub">VISUAL WEB DATA TOOLKIT</div>
+      <p>基于 PySide6 的桌面可视化网络爬虫工具。集成网页元素拾取、任务流程编排、多格式数据导出与合规提示，帮助开发者更直观地完成公开数据采集。</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">QtWebEngine</span><span class="tag">GPL-3.0</span></div>
+      <a class="project-link" href="https://github.com/MCsanbu/SecretCrawler2" target="_blank" rel="noopener">查看项目仓库 <span>→</span></a>
+    </article>
+  </div>
+</section>
+<section class="section wrap" id="about">
+  <div class="about-grid">
+    <div class="about-copy reveal"><div class="kicker">WHO WE ARE / 02</div><h2>Curiosity drives<br><span class="gradient">creation.</span></h2>
+      <p>SecretStackStudio 是一个以软件开发与技术探索为核心的团队。我们关注真实需求，重视工程质量，也愿意不断尝试新的技术与实现方式。</p>
+      <p>我们相信，好的软件不必故作复杂。清晰、可靠、易用，才是值得持续打磨的方向。</p>
+      <div class="stack"><span>Product Thinking</span><span>Engineering</span><span>Open Source</span><span>Iteration</span></div>
+    </div>
+    <div class="principles reveal">
+      <div class="principle"><div class="picon">✳</div><div><b>Make it useful</b><small>从实际问题出发，让每个功能都有意义。</small></div></div>
+      <div class="principle"><div class="picon">⌘</div><div><b>Think in systems</b><small>关注结构、性能与长期维护，而不只是实现。</small></div></div>
+      <div class="principle"><div class="picon">↗</div><div><b>Keep improving</b><small>持续迭代，认真对待每一次反馈。</small></div></div>
+      <div class="principle"><div class="picon">◇</div><div><b>Build with integrity</b><small>尊重用户、尊重规则，也尊重开源协作。</small></div></div>
+    </div>
+  </div>
+</section>
+<section class="section wrap" id="contact"><div class="contact reveal">
+  <div><div class="kicker">LET'S CONNECT / 03</div><h2>Have an idea?</h2><p>欢迎通过 GitHub 了解我们的项目与开发动态。</p></div>
+  <a class="btn primary" href="https://github.com/MCsanbu" target="_blank" rel="noopener">Visit GitHub ↗</a>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span><strong>SecretStackStudio</strong> · Build with curiosity.</span><span>© 2026 SecretStackStudio. Crafted with care.</span></div></footer>
+<script>
+const items=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.12});items.forEach(el=>io.observe(el));}else{items.forEach(el=>el.classList.add('show'))}
+</script>
+</body>
+</html>
